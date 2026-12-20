@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline QR Code Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>Offline QR Generator</h1>
+        <p class="subtitle">100% local in your browser. No ads, no tracking, works offline.</p>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="QR Code Type">
+      <button class="tab active" data-tab="text" role="tab" aria-selected="true" type="button">Link / Text</button>
+      <button class="tab" data-tab="wifi" role="tab" aria-selected="false" type="button">Wi-Fi</button>
+    </div>
+
+    <section id="panel-text" class="panel active">
+      <label for="textInput" class="label">Text or URL</label>
+      <textarea id="textInput" rows="3" placeholder="https://example.com or any plain text..." autofocus></textarea>
+    </section>
+
+    <section id="panel-wifi" class="panel" hidden>
+      <div class="field">
+        <label for="wifiSsid" class="label">Network Name (SSID)</label>
+        <input id="wifiSsid" type="text" placeholder="MyHomeWiFi">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="wifiPass" class="label">Password</label>
+          <input id="wifiPass" type="text" placeholder="Leave blank if open">
+        </div>
+        <div class="field">
+          <label for="wifiSec" class="label">Security</label>
+          <select id="wifiSec">
+            <option value="WPA" selected>WPA / WPA2</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">None (Open)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="control">
+        <label for="fgColor" class="label">Foreground</label>
+        <div class="color-wrap">
+          <input id="fgColor" type="color" value="#111827">
+          <span id="fgHex" class="hex">#111827</span>
+        </div>
+      </div>
+      <div class="control">
+        <label for="bgColor" class="label">Background</label>
+        <div class="color-wrap">
+          <input id="bgColor" type="color" value="#ffffff">
+          <span id="bgHex" class="hex">#ffffff</span>
+        </div>
+      </div>
+      <div class="control">
+        <label for="sizeSelect" class="label">PNG Size</label>
+        <select id="sizeSelect">
+          <option value="256">256 px</option>
+          <option value="512" selected>512 px</option>
+          <option value="1024">1024 px</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="eccSelect" class="label">Error Correction</label>
+        <select id="eccSelect">
+          <option value="L">Low (7%)</option>
+          <option value="M" selected>Medium (15%)</option>
+          <option value="Q">Quartile (25%)</option>
+          <option value="H">High (30%)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="preview-card" aria-live="polite">
+      <div id="placeholder" class="placeholder">Type something above to generate a QR code</div>
+      <canvas id="qrCanvas" hidden></canvas>
+      <p id="errorMsg" class="error" hidden></p>
+    </section>
+
+    <section class="actions">
+      <button id="downloadPngBtn" class="btn primary" type="button" disabled>Download PNG</button>
+      <button id="downloadSvgBtn" class="btn secondary" type="button" disabled>Download SVG</button>
+      <button id="copyBtn" class="btn ghost" type="button" disabled>Copy Image</button>
+    </section>
+  </main>
+
+  <script src="qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
